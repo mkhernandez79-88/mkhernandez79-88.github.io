@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria's Library</title>
+<meta name="description" content="Small apps, made for fun, by Maria Hernandez.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F3EBDD;color:#35271F;font-family:'Nunito Sans',sans-serif}
+a{color:#5B2A3E}a:hover{color:#38131F}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 56px;display:flex;flex-direction:column;gap:56px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+nav .mark,.serif{font-family:'Fraunces',serif}
+nav .mark{font-style:italic;font-size:22px}
+nav div{display:flex;gap:28px;font-weight:600}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+header{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.eyebrow{font-size:13px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#7A4A1E}
+h1,h2{font-family:'Fraunces',serif;font-weight:650;color:#5B2A3E;margin:0;line-height:1.1}
+h1{font-size:clamp(2.6rem,9vw,4.25rem)}
+header p{margin:0;max-width:34rem;font-size:20px;line-height:1.55}
+#shelf{display:flex;flex-wrap:wrap;gap:32px}
+.case{flex:1 1 400px;min-width:0;background:#4A3125;border-radius:16px;padding:28px 16px 20px}
+.books{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:392px}
+.book{width:72px;min-width:44px;flex:0 1 72px;padding:22px 0;display:flex;justify-content:center;align-items:center;cursor:pointer;border:3px solid transparent;border-radius:8px 8px 3px 3px;background:var(--bg);color:var(--fg);transition:transform .25s ease}
+.book span{writing-mode:vertical-rl;font-family:'Fraunces',serif;font-weight:500;font-size:22px}
+.book:hover{transform:translateY(-6px)}
+.book[aria-pressed=true]{border-color:#FFFBF3;transform:translateY(-14px)}
+.board{height:16px;background:#B8895A;border-radius:4px}
+.hint{margin:16px 0 0;text-align:center;font-size:14px;color:#E9DCC7}
+.page{flex:1 1 340px;min-width:0;background:#FFFBF3;border:1px solid #DCCBB0;border-radius:16px;padding:clamp(24px,5vw,40px);display:flex;flex-direction:column;gap:20px}
+.page[hidden]{display:none}
+.page h2{font-size:38px}
+.status{align-self:flex-start;padding:6px 14px;border-radius:999px;background:#E4E7D3;color:#3D4A26;font-size:14px;font-weight:700}
+.page p{margin:0;font-size:18px;line-height:1.6}
+.try{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:#5B2A3E;color:#FFFBF3;font-weight:700;text-decoration:none}
+.try:hover{background:#38131F;color:#FFFBF3}
+.page p.soon{margin-top:auto;font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:#7A4A1E}
+#about{display:flex;flex-wrap:wrap;gap:32px;align-items:center;border-top:1px solid #D5C2A3;padding-top:48px}
+.cat{flex:0 0 160px;height:160px;border-radius:999px;background:#E4E7D3;display:flex;align-items:center;justify-content:center}
+#about div:last-child{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
+#about h2{font-size:30px}
+#about p{margin:0;font-size:18px;line-height:1.6}
+footer{font-size:13px;line-height:1.6;color:#5F4C3D;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="mark">M.H.</span><div><a href="#shelf">Projects</a><a href="#about">About</a><a href="https://github.com/mkhernandez79-88">GitHub</a></div></nav>
+  <header>
+    <div class="eyebrow">Small apps, made for fun</div>
+    <h1>Maria's Library</h1>
+    <p>I'm Maria. I build little tools for the things I love: games, books, and whatever I get obsessed with next. Pull one off the shelf and try it.</p>
+  </header>
+  <main id="shelf">
+    <div class="case">
+      <div class="books">
+        <button class="book" aria-pressed="true" data-i="0" style="--bg:#7D3348;--fg:#FFF6E8;height:370px"><span>Perfect Team-Up</span></button>
+        <button class="book" aria-pressed="false" data-i="1" style="--bg:#C98F2B;--fg:#24170E;height:335px"><span>Swap Advisor</span></button>
+        <button class="book" aria-pressed="false" data-i="2" style="--bg:#5D6B3A;--fg:#FFF6E8;height:355px"><span>Picker Wheel</span></button>
+        <button class="book" aria-pressed="false" data-i="3" style="--bg:#E2D4B9;--fg:#4A3125;height:310px"><span>Book Library</span></button>
+      </div>
+      <div class="board"></div>
+      <p class="hint">Choose a book to open it</p>
+    </div>
+    <article class="page"><div class="eyebrow">Volume I</div><h2>Perfect Team-Up</h2><div class="status">Live · Invite only</div><p>Find a Marvel Rivals Competitive duo by role, rank, heroes and schedule. Swipe to invite someone, and keep your in-game name hidden until you choose to share it.</p><a class="try" href="https://perfect-team-up.pages.dev/">Try it</a></article>
+    <article class="page" hidden><div class="eyebrow">Volume II</div><h2>Swap Advisor</h2><div class="status">Live</div><p>Stuck in a bad matchup? Enter your team, the enemy team and the heroes you play, and get a suggestion for who to swap to in Competitive or Quick Play.</p><a class="try" href="https://rivals-swap-advisor.pages.dev/">Try it</a></article>
+    <article class="page" hidden><div class="eyebrow">Volume III</div><h2>Picker Wheel</h2><div class="status">Live</div><p>Can’t decide who to play? Spin the wheel and let it pick your next Marvel Rivals hero.</p><a class="try" href="https://claude.ai/artifact/VqLnxD8ys3fCN2sSRM4y4p">Try it</a></article>
+    <article class="page" hidden><div class="eyebrow">Volume IV</div><h2>Book Library</h2><div class="status">In progress</div><p>Snap a photo of a book and it lands on your virtual bookshelf. Rate it, take notes, and keep track of what to read next.</p><p class="soon">This one is still being written. Check back for the next chapter.</p></article>
+  </main>
+  <section id="about">
+    <div class="cat"><svg aria-hidden="true" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#3D4A26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 74V26l15 14h16l15-14v48"/><path d="M14 74c0 12 46 12 46 0"/><path d="M28 54v2M46 54v2M35 66h4"/><path d="M62 78c22 0 26-14 20-28-4-10 0-16 6-18"/></svg></div>
+    <div><h2>About the author</h2><p>Data analyst by day. After hours I make apps I wish existed, usually supervised by two cats.</p></div>
+  </section>
+  <footer>© 2026 Maria Hernandez. Fan tools here are unofficial and not affiliated with or endorsed by Marvel or NetEase Games.</footer>
+</div>
+<script>
+const books=[...document.querySelectorAll('.book')],pages=[...document.querySelectorAll('.page')];
+books.forEach(b=>b.addEventListener('click',()=>{
+  books.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  pages.forEach((p,i)=>p.hidden=i!==+b.dataset.i);
+}));
+</script>
+</body>
+</html>
